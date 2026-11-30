@@ -32,20 +32,20 @@
     "@eslint/js": "^10.0.1",
     "@highlightjs/vue-plugin": "2.1.2",
     "@playwright/test": "^1.65.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "@vitejs/plugin-vue": "^6.0.11",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "cross-env": "^10.1.0",
-    "eslint": "^10.15.0",
-    "eslint-config-tjw-base": "^5.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-tjw-base": "^6.0.0",
     "eslint-config-tjw-import-x": "^1.0.2",
     "eslint-config-tjw-jest": "^4.0.1",
-    "eslint-config-tjw-vue": "^4.0.1",
+    "eslint-config-tjw-vue": "^4.0.2",
     "eslint-import-resolver-vite": "^2.2.0",
     "eslint-plugin-import-x": "^4.18.1",
-    "eslint-plugin-jest": "^29.17.1",
-    "eslint-plugin-vue": "^10.12.1",
+    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-vue": "^10.13.0",
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
@@ -55,13 +55,13 @@
     "npm-free-server": "^1.1.0",
     "nprogress": "^0.2.0",
     "sass": "^1.108.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vitest": "^5.0.0",
-    "vue": "^3.5.45",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
     "vue-dev-tools-accessibility": "^0.5.7",
     "vue-options-api-constants-plugin": "^1.0.3",
-    "vue-router": "^5.5.1",
+    "vue-router": "^5.6.0",
     "vue3-snapshot-serializer": "^2.13.4"
   },
   "peerDependencies": {
@@ -166,7 +166,7 @@
     },
     "packageManager": {
       "name": "npm",
-      "version": "12.2.2"
+      "version": "12.2.3"
     }
   }
 }
