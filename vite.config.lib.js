@@ -67,7 +67,7 @@ const config = defineConfig({
         './docs/**/*',
         './site/**/*',
         './scripts/**/*',
-        './lib/sass/**/*',
+        './lib/styles/**/*',
         './tests/**/*'
       ],
       reportsDirectory: './tests/unit/coverage'
