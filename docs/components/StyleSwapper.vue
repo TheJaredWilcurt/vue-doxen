@@ -114,7 +114,7 @@ import DoxenCheckbox from '@/components/formFields/DoxenCheckbox.vue';
 import DoxenDropdown from '@/components/formFields/DoxenDropdown.vue';
 
 /* eslint-disable-next-line import-x/no-unresolved */
-import doxenStyles from '@/sass/vue-doxen.sass?inline';
+import doxenStyles from '@/styles/vue-doxen.css?inline';
 
 export default {
   name: 'StyleSwapper',

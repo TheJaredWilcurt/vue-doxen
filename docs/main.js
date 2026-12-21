@@ -7,7 +7,7 @@ import { router } from '@@@/router/index.js';
 
 import 'nprogress/nprogress.css';
 import '@@@/assets/fonts/hepta-slab.css';
-import '@@@/sass/docs-site.sass';
+import '@@@/assets/docs-site.css';
 
 const app = createApp(App);
 app.use(constantsPlugin);
