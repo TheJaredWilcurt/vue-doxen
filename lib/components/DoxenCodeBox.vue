@@ -23,6 +23,9 @@
     >
       Copied
     </div>
+    <div v-else-if="copyHint" role="status">
+      {{ copyHint }}
+    </div>
   </div>
 </template>
 
@@ -64,6 +67,8 @@ export default {
   data: function () {
     return {
       copied: false,
+      copyHint: '',
+      copyTimeout: null,
       index: 0
     };
   },
@@ -71,10 +76,27 @@ export default {
     copyCode: async function () {
       if (this.copy) {
         try {
-          await navigator.clipboard.writeText(this.formattedCode);
-          this.copied = true;
-          setTimeout(() => {
+          clearTimeout(this.copyTimeout);
+          this.copied = false;
+          this.copyHint = '';
+          if (typeof(navigator.clipboard?.writeText) === 'function') {
+            await navigator.clipboard.writeText(this.formattedCode);
+            this.copied = true;
+          } else {
+            const code = this.$el.querySelector('code');
+            const selection = this.$el.ownerDocument.getSelection?.();
+            let selected = false;
+            if (code && typeof(selection?.selectAllChildren) === 'function') {
+              selection.selectAllChildren(code);
+              selected = selection.anchorNode === code && !selection.isCollapsed;
+            }
+            this.copyHint = selected ?
+              'Press Ctrl+C or ⌘C to copy' :
+              'Select and copy the code manually';
+          }
+          this.copyTimeout = setTimeout(() => {
             this.copied = false;
+            this.copyHint = '';
           }, 2100);
         } catch (error) {
           console.error(error.message);
@@ -103,6 +125,9 @@ export default {
     setTimeout(() => {
       this.index++;
     }, 0);
+  },
+  beforeUnmount: function () {
+    clearTimeout(this.copyTimeout);
   }
 };
 </script>

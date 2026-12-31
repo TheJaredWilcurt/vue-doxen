@@ -6,12 +6,12 @@ import { styleTokenPropToDemo } from '@@@/helpers/tokensByComponent.js';
 export const createDoxenCodeBoxDemo = function (styleTokens) {
   return {
     component: DoxenCodeBox,
-    description: 'This component will syntax apply HTML syntax highlighting to any code passed in that begins with &lt;, and for anything else, it uses JavaScript syntax highlighting. Clicking on the code will automatically copy it to the clipboard.',
+    description: 'This component applies HTML syntax highlighting to code that begins with &lt; and JavaScript syntax highlighting to everything else. Click the code to copy it. If the browser does not provide the Clipboard API, the box selects the code for manual copying.',
     importStatement: 'import { DoxenCodeBox } from \'vue-doxen\'',
     propsToDemo: {
       ...styleTokenPropToDemo(styleTokens, 'DoxenCodeBox'),
       copy: {
-        description: 'When enabled, clicking on the box copies the code to your clipboard.'
+        description: 'When enabled, click the box or press Enter or Space to copy the code.'
       },
       code: {
         component: DoxenTextarea,
