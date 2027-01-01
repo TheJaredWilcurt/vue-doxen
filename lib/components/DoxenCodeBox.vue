@@ -15,13 +15,15 @@
       :autodetect="false"
       :code="formattedCode"
       :language="language"
+      ref="highlighter"
       :key="index"
     />
     <div
-      v-if="copied"
-      v-bind="applyStyleTokens({ codeBoxCopied: copied })"
+      v-if="copyHint"
+      v-bind="applyStyleTokens({ codeBoxCopied: true })"
+      role="status"
     >
-      Copied
+      {{ copyHint }}
     </div>
   </div>
 </template>
@@ -63,7 +65,8 @@ export default {
   },
   data: function () {
     return {
-      copied: false,
+      copyHint: '',
+      copyTimeout: null,
       index: 0
     };
   },
@@ -71,13 +74,36 @@ export default {
     copyCode: async function () {
       if (this.copy) {
         try {
-          await navigator.clipboard.writeText(this.formattedCode);
-          this.copied = true;
-          setTimeout(() => {
-            this.copied = false;
+          clearTimeout(this.copyTimeout);
+          this.copyHint = '';
+          if (typeof(navigator.clipboard?.writeText) === 'function') {
+            await navigator.clipboard.writeText(this.formattedCode);
+            this.copyHint = 'Copied';
+          } else {
+            const errorMessage = 'Browser does not support clipboard/selection';
+            const codeElement = this.$refs.highlighter.$el.querySelector('code');
+            const getSelection = codeElement?.ownerDocument?.getSelection;
+            let selection;
+            if (typeof(getSelection) === 'function') {
+              selection = codeElement?.ownerDocument?.getSelection();
+            } else {
+              console.error(errorMessage);
+              throw errorMessage;
+            }
+            if (codeElement && typeof(selection?.selectAllChildren) === 'function') {
+              selection.selectAllChildren(codeElement);
+            } else {
+              console.error(errorMessage);
+              throw errorMessage;
+            }
+            this.copyHint = 'Clipboard not found, copy manually.';
+          }
+          this.copyTimeout = setTimeout(() => {
+            this.copyHint = '';
           }, 2100);
         } catch (error) {
           console.error(error.message);
+          this.copyHint = '';
         }
       }
     }
@@ -103,6 +129,9 @@ export default {
     setTimeout(() => {
       this.index++;
     }, 0);
+  },
+  beforeUnmount: function () {
+    clearTimeout(this.copyTimeout);
   }
 };
 </script>

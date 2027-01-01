@@ -100,13 +100,13 @@ describe('DoxenCodeBox', () => {
     const firstDiv = wrapper.find('[aria-label="Code example"]');
     await firstDiv.trigger('click');
 
-    expect(wrapper.vm.copied)
-      .toEqual(true);
+    expect(wrapper.vm.copyHint)
+      .toEqual('Copied');
 
     vi.runAllTimers();
 
-    expect(wrapper.vm.copied)
-      .toEqual(false);
+    expect(wrapper.vm.copyHint)
+      .toEqual('');
   });
 
   test('Copy text temporarily displayed after pressing enter', async () => {
@@ -114,13 +114,13 @@ describe('DoxenCodeBox', () => {
     const firstDiv = wrapper.find('[aria-label="Code example"]');
     await firstDiv.trigger('keydown.enter');
 
-    expect(wrapper.vm.copied)
-      .toEqual(true);
+    expect(wrapper.vm.copyHint)
+      .toEqual('Copied');
 
     vi.runAllTimers();
 
-    expect(wrapper.vm.copied)
-      .toEqual(false);
+    expect(wrapper.vm.copyHint)
+      .toEqual('');
   });
 
   test('Copy text temporarily displayed after pressing space', async () => {
@@ -128,13 +128,13 @@ describe('DoxenCodeBox', () => {
     const firstDiv = wrapper.find('[aria-label="Code example"]');
     await firstDiv.trigger('keydown.space');
 
-    expect(wrapper.vm.copied)
-      .toEqual(true);
+    expect(wrapper.vm.copyHint)
+      .toEqual('Copied');
 
     vi.runAllTimers();
 
-    expect(wrapper.vm.copied)
-      .toEqual(false);
+    expect(wrapper.vm.copyHint)
+      .toEqual('');
   });
 
   describe('Mock clipboard', () => {
@@ -160,6 +160,12 @@ describe('DoxenCodeBox', () => {
 
       expect(console.error)
         .toHaveBeenCalledWith('Clipboard permission missing.');
+
+      expect(wrapper.vm.copyHint)
+        .toEqual('');
+
+      expect(document.getSelection().rangeCount)
+        .toEqual(0);
     });
   });
 });
