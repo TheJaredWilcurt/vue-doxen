@@ -15,15 +15,14 @@
       :autodetect="false"
       :code="formattedCode"
       :language="language"
+      ref="highlighter"
       :key="index"
     />
     <div
-      v-if="copied"
-      v-bind="applyStyleTokens({ codeBoxCopied: copied })"
+      v-if="copyHint"
+      v-bind="applyStyleTokens({ codeBoxCopied: true })"
+      role="status"
     >
-      Copied
-    </div>
-    <div v-else-if="copyHint" role="status">
       {{ copyHint }}
     </div>
   </div>
@@ -66,7 +65,6 @@ export default {
   },
   data: function () {
     return {
-      copied: false,
       copyHint: '',
       copyTimeout: null,
       index: 0
@@ -77,29 +75,35 @@ export default {
       if (this.copy) {
         try {
           clearTimeout(this.copyTimeout);
-          this.copied = false;
           this.copyHint = '';
           if (typeof(navigator.clipboard?.writeText) === 'function') {
             await navigator.clipboard.writeText(this.formattedCode);
-            this.copied = true;
+            this.copyHint = 'Copied';
           } else {
-            const code = this.$el.querySelector('code');
-            const selection = this.$el.ownerDocument.getSelection?.();
-            let selected = false;
-            if (code && typeof(selection?.selectAllChildren) === 'function') {
-              selection.selectAllChildren(code);
-              selected = selection.anchorNode === code && !selection.isCollapsed;
+            const errorMessage = 'Browser does not support clipboard/selection';
+            const codeElement = this.$refs.highlighter.$el.querySelector('code');
+            const getSelection = codeElement?.ownerDocument?.getSelection;
+            let selection;
+            if (typeof(getSelection) === 'function') {
+              selection = codeElement?.ownerDocument?.getSelection();
+            } else {
+              console.error(errorMessage);
+              throw errorMessage;
             }
-            this.copyHint = selected ?
-              'Press Ctrl+C or ⌘C to copy' :
-              'Select and copy the code manually';
+            if (codeElement && typeof(selection?.selectAllChildren) === 'function') {
+              selection.selectAllChildren(codeElement);
+            } else {
+              console.error(errorMessage);
+              throw errorMessage;
+            }
+            this.copyHint = 'Clipboard not found, copy manually.';
           }
           this.copyTimeout = setTimeout(() => {
-            this.copied = false;
             this.copyHint = '';
           }, 2100);
         } catch (error) {
           console.error(error.message);
+          this.copyHint = '';
         }
       }
     }
